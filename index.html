@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AirCare AI – Where Intelligence Meets Clean Air</title>
+  <meta name="description" content="AirCare AI – Real-time urban air quality monitoring, US EPA AQI insights, Gemini AI guidance, health precautions, indoor air tips, and eco-friendly habits." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css', v='20261129_13') }}" />
+</head>
+<body>
+  <!-- Transparent Top Navigation matching reference layout -->
+  <header class="top-nav-wrap">
+    <div class="top-nav-inner">
+      <!-- Top-Left Brand Mark -->
+      <a href="#hero-section" class="top-brand-cluster" aria-label="AirCare AI Home">
+        <span class="top-brand-circle" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none">
+            <path d="M16 26V14" stroke="#40E5C0" stroke-width="2" stroke-linecap="round"/>
+            <path d="M16 18C12 16 10 13 11 10C13 9 15 11 16 14" stroke="#40E5C0" stroke-width="1.8" stroke-linecap="round"/>
+            <path d="M16 16C20 14 22 11 21 8C19 7 17 9 16 12" stroke="#07B4C4" stroke-width="1.8" stroke-linecap="round"/>
+            <circle cx="16" cy="9" r="3" fill="#40E5C0" opacity="0.55"/>
+          </svg>
+        </span>
+        <span class="top-brand-label">AirCare AI</span>
+      </a>
+
+      <!-- Top-Right Transparent Glass Nav Pill -->
+      <div class="top-nav-right">
+        <nav class="nav-pill-bar" aria-label="Primary navigation">
+          <a href="#hero-section" class="top-link active">Home</a>
+          <a href="#dashboard" class="top-link">Dashboard</a>
+          <a href="#pollutants" class="top-link">Pollutants</a>
+          <a href="#assistant" class="top-link">Gemini AI</a>
+          <a href="#health" class="top-link">Health</a>
+          <a href="#indoor" class="top-link">Indoor</a>
+          <a href="#eco" class="top-link">Eco</a>
+          <a href="#assistant" class="nav-mint-cta">
+            <span>Ask AI</span>
+            <span class="circle-arrow-dark" aria-hidden="true">
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M6 4l4 4-4 4" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </span>
+          </a>
+        </nav>
+
+        <button type="button" id="quick-search-jump" class="top-icon-circle" title="Jump to city search" aria-label="Jump to city search">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8">
+            <circle cx="9" cy="9" r="5.5" />
+            <path d="M13.2 13.2L17 17" stroke-linecap="round" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- FULL-SCREEN BIOLUMINESCENT FOREST HERO -->
+  <section id="hero-section" class="forest-hero">
+    <div id="hero-bg-layer" class="hero-bg-layer" aria-hidden="true"></div>
+    <canvas id="hero-particles-canvas" class="hero-particles-canvas" aria-hidden="true"></canvas>
+    <div class="hero-vignette" aria-hidden="true"></div>
+
+    <!-- Bottom Minimal Overlay matching reference placement -->
+    <div class="hero-overlay-content">
+      <div class="hero-bottom-left">
+        <div class="hero-wordmark">aircare.ai</div>
+        <h1 class="hero-display-title">
+          Where<br />
+          Intelligence Meets<br />
+          Clean Air
+        </h1>
+        <p class="hero-subtitle-line">
+          Beyond Air Monitoring &ndash; Protecting Families<br />
+          Through <span class="hero-accent-mint">Gemini AI</span> Intelligence
+        </p>
+
+        <div class="hero-cta-group">
+          <a href="#assistant" class="btn-hero-mint">
+            <span>Ask Gemini AI</span>
+            <span class="circle-arrow-dark" aria-hidden="true">
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M6 4l4 4-4 4" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </span>
+          </a>
+          <a href="#dashboard" class="btn-hero-ghost">Explore Live AQI</a>
+        </div>
+      </div>
+
+      <a href="#dashboard-workspace" class="scroll-discover">
+        <span>Scroll to Discover</span>
+        <span class="scroll-circle" aria-hidden="true">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M4 6l4 4 4-4" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </span>
+      </a>
+    </div>
+  </section>
+
+  <!-- DASHBOARD & GEMINI AI WORKSPACE BELOW HERO -->
+  <div id="dashboard-workspace" class="workspace-backdrop">
+    <main class="container main-content">
+      <!-- City Search, Location & Demo Control Bar -->
+      <section class="workspace-toolbar card" aria-label="City search and data mode controls">
+        <div class="toolbar-top-row">
+          <div class="search-wrapper">
+            <form id="city-search-form" class="search-form" autocomplete="off" role="search">
+              <span class="search-icon" aria-hidden="true">
+                <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <circle cx="9" cy="9" r="6" />
+                  <path d="M13.5 13.5L17 17" stroke-linecap="round" />
+                </svg>
+              </span>
+              <input
+                id="city-search-input"
+                type="text"
+                placeholder="Search any city (e.g. London, Tokyo, New York, Delhi)..."
+                aria-label="Search for a city"
+              />
+              <button type="button" id="clear-search-btn" class="icon-btn hidden" aria-label="Clear search">&times;</button>
+              <button type="submit" id="search-submit-btn" class="btn btn-primary btn-sm">Search</button>
+            </form>
+            <div id="search-results-dropdown" class="search-dropdown hidden" role="listbox" aria-label="City search results"></div>
+          </div>
+
+          <div class="header-actions">
+            <button type="button" id="geolocate-btn" class="btn btn-glass btn-sm" title="Use your device location">
+              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" class="btn-svg">
+                <circle cx="10" cy="10" r="3" />
+                <path d="M10 2v3M10 15v3M2 10h3M15 10h3" stroke-linecap="round" />
+              </svg>
+              <span>My Location</span>
+            </button>
+
+            <button type="button" id="demo-toggle-btn" class="btn btn-glass btn-sm" aria-pressed="false" title="Toggle simulated sample scenarios">
+              <span class="status-dot"></span>
+              <span id="demo-toggle-label">Try Demo</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="toolbar-bottom-row">
+          <div class="quick-cities" aria-label="Popular cities">
+            <span class="quick-label">Quick Cities:</span>
+            <div id="popular-cities-list" class="chip-row"></div>
+          </div>
+
+          <div id="demo-controls" class="demo-controls hidden">
+            <label for="demo-scenario-select" class="demo-label">Sample Scenario:</label>
+            <select id="demo-scenario-select" class="select-sm" aria-label="Select demo scenario">
+              <option value="good">Good (0–50) – AQI 28</option>
+              <option value="moderate" selected>Moderate (51–100) – AQI 82</option>
+              <option value="sensitive">Sensitive Groups (101–150) – AQI 128</option>
+              <option value="unhealthy">Unhealthy (151–200) – AQI 176</option>
+              <option value="very_unhealthy">Very Unhealthy (201–300) – AQI 242</option>
+              <option value="hazardous">Hazardous (301–500) – AQI 345</option>
+            </select>
+          </div>
+        </div>
+      </section>
+
+      <!-- Demo Mode Banner -->
+      <section id="demo-banner" class="alert-banner alert-demo hidden" role="status">
+        <div class="alert-content">
+          <span class="badge badge-demo">SAMPLE / DEMO DATA</span>
+          <p id="demo-banner-text">
+            You are viewing simulated sample air quality readings—not live measurements.
+          </p>
+        </div>
+        <button type="button" id="exit-demo-btn" class="btn btn-sm btn-primary">Switch to Live Data</button>
+      </section>
+
+      <!-- Error State Banner -->
+      <section id="error-banner" class="alert-banner alert-error hidden" role="alert">
+        <div class="alert-content">
+          <span class="badge badge-error">DATA UNAVAILABLE</span>
+          <p id="error-banner-text">Could not load live air quality data.</p>
+        </div>
+        <div class="alert-actions">
+          <button type="button" id="retry-live-btn" class="btn btn-sm btn-glass">Retry Live Fetch</button>
+          <button type="button" id="fallback-demo-btn" class="btn btn-sm btn-primary">Try Demo Mode</button>
+        </div>
+      </section>
+
+      <!-- 1. DASHBOARD OVERVIEW -->
+      <section id="dashboard" class="section">
+        <div class="dashboard-grid">
+          <!-- Primary AQI Card -->
+          <article class="card aqi-hero-card" id="aqi-hero-card">
+            <div class="card-header-row">
+              <div>
+                <div class="location-row">
+                  <h2 id="city-title" class="city-title">Loading city...</h2>
+                  <span id="data-mode-badge" class="badge badge-live">LIVE API</span>
+                </div>
+                <p id="location-subtitle" class="muted-text">Fetching air quality station data...</p>
+              </div>
+              <button type="button" id="refresh-aqi-btn" class="icon-btn-box" title="Refresh air quality data" aria-label="Refresh air quality data">
+                <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path d="M16.5 10a6.5 6.5 0 1 1-1.9-4.6L16.5 7M16.5 3.5V7H13" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </button>
+            </div>
+
+            <div id="hero-loading-skeleton" class="skeleton-wrap hidden">
+              <div class="skeleton-circle"></div>
+              <div class="skeleton-lines">
+                <div class="skeleton-line lg"></div>
+                <div class="skeleton-line md"></div>
+                <div class="skeleton-line sm"></div>
+              </div>
+            </div>
+
+            <div id="hero-data-body" class="aqi-hero-body">
+              <div class="gauge-wrap" id="aqi-gauge-container" aria-label="Visual AQI indicator"></div>
+
+              <div class="aqi-summary-col">
+                <div class="status-pill-row">
+                  <span id="aqi-status-pill" class="aqi-status-pill">--</span>
+                  <span id="dominant-pollutant-pill" class="meta-pill">Main driver: --</span>
+                </div>
+
+                <p id="aqi-summary-text" class="aqi-summary-text">
+                  Select a city to view real-time air pollution status and health insights.
+                </p>
+
+                <div class="mini-metrics-row">
+                  <div class="mini-metric">
+                    <span class="mini-label">European AQI (EEA)</span>
+                    <strong id="eu-aqi-value">--</strong>
+                  </div>
+                  <div class="mini-metric">
+                    <span class="mini-label">UV Index</span>
+                    <strong id="uv-index-value">--</strong>
+                  </div>
+                  <div class="mini-metric">
+                    <span class="mini-label">Updated</span>
+                    <strong id="observed-at-value">--</strong>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 6-Tier Official US EPA Scale Bar -->
+            <div class="aqi-scale-wrapper">
+              <div class="aqi-scale-bar" aria-label="Official US EPA AQI scale from Good to Hazardous (0 to 500)">
+                <div class="scale-seg seg-good" title="0–50: Good"><span>Good</span></div>
+                <div class="scale-seg seg-moderate" title="51–100: Moderate"><span>Moderate</span></div>
+                <div class="scale-seg seg-sensitive" title="101–150: Unhealthy for Sensitive Groups"><span>Sensitive</span></div>
+                <div class="scale-seg seg-unhealthy" title="151–200: Unhealthy"><span>Unhealthy</span></div>
+                <div class="scale-seg seg-very-unhealthy" title="201–300: Very Unhealthy"><span>Very Unhealthy</span></div>
+                <div class="scale-seg seg-hazardous" title="301–500: Hazardous"><span>Hazardous</span></div>
+                <div id="aqi-scale-marker" class="scale-marker" style="left: 10%;"></div>
+              </div>
+              <div class="scale-ticks">
+                <span>0</span><span>50</span><span>100</span><span>150</span><span>200</span><span>300</span><span>500</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- 24-Hour Trend Chart Card -->
+          <article class="card trend-card">
+            <div class="card-header-row">
+              <div>
+                <h2 class="card-title">24-Hour Air Quality Trend</h2>
+                <p class="muted-text">Hourly forecast &amp; cleanest window comparison</p>
+              </div>
+              <div class="segmented-control" role="tablist" aria-label="Chart metric selector">
+                <button type="button" class="seg-btn active" data-metric="us_aqi">US AQI</button>
+                <button type="button" class="seg-btn" data-metric="pm2_5">PM2.5</button>
+                <button type="button" class="seg-btn" data-metric="pm10">PM10</button>
+              </div>
+            </div>
+
+            <div class="trend-highlights" id="trend-highlights">
+              <div class="highlight-chip">
+                <span class="dot dot-mint"></span>
+                <span>Cleanest hour: <strong id="cleanest-hour">--</strong></span>
+              </div>
+              <div class="highlight-chip">
+                <span class="dot dot-cyan"></span>
+                <span>Peak hour: <strong id="peak-hour">--</strong></span>
+              </div>
+            </div>
+
+            <div class="chart-stage" id="trend-chart-container">
+              <div class="chart-empty muted-text">Loading hourly chart...</div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- 2. POLLUTANT BREAKDOWN -->
+      <section id="pollutants" class="section">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">Pollutant Breakdown</h2>
+            <p class="section-subtitle">Live particle and gas concentrations compared with WHO reference guidelines</p>
+          </div>
+        </div>
+        <div id="pollutants-grid" class="pollutants-grid"></div>
+      </section>
+
+      <!-- 3. AI AIR QUALITY ASSISTANT (GEMINI) -->
+      <section id="assistant" class="section">
+        <div class="card assistant-card">
+          <div class="assistant-header">
+            <div class="assistant-title-wrap">
+              <div class="ai-avatar" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path d="M12 3l1.9 4.6L18.5 9.5l-4.6 1.9L12 16l-1.9-4.6L5.5 9.5l4.6-1.9L12 3z" stroke-linejoin="round" />
+                  <path d="M18 16l.9 2.1L21 19l-2.1.9L18 22l-.9-2.1L15 19l2.1-.9L18 16z" stroke-linejoin="round" />
+                </svg>
+              </div>
+              <div>
+                <h2 class="card-title">AirCare Gemini Assistant</h2>
+                <p class="muted-text">Ask in plain language about today's AQI, pollutants, or family safety</p>
+              </div>
+            </div>
+
+            <div class="assistant-status-group">
+              <span id="gemini-status-pill" class="badge badge-info">Checking Gemini...</span>
+              <button type="button" id="clear-chat-btn" class="btn btn-glass btn-xs">Clear Chat</button>
+            </div>
+          </div>
+
+          <div class="assistant-toolbar">
+            <div class="profile-selector">
+              <span class="toolbar-label">Tailor advice for:</span>
+              <div class="chip-row" id="ai-profile-chips" role="group" aria-label="User profile">
+                <button type="button" class="chip active" data-profile="general">General</button>
+                <button type="button" class="chip" data-profile="children">Family &amp; Kids</button>
+                <button type="button" class="chip" data-profile="older_adults">Older Adults</button>
+                <button type="button" class="chip" data-profile="sensitive">Sensitive Airways</button>
+                <button type="button" class="chip" data-profile="active">Outdoor Runner</button>
+              </div>
+            </div>
+
+            <div class="quick-prompts">
+              <span class="toolbar-label">Try asking:</span>
+              <div class="chip-row" id="ai-quick-prompts">
+                <button type="button" class="prompt-chip" data-prompt="Explain today's AQI and main pollutant in simple terms.">Explain today's AQI simply</button>
+                <button type="button" class="prompt-chip" data-prompt="Is it safe for children to play outdoors right now?">Safe for kids outside?</button>
+                <button type="button" class="prompt-chip" data-prompt="When is the best time to ventilate our home today?">Best time to open windows?</button>
+                <button type="button" class="prompt-chip" data-prompt="What low-emission commute and safety steps should I take today?">Commute &amp; mask tips</button>
+              </div>
+            </div>
+          </div>
+
+          <div id="chat-messages" class="chat-messages" aria-live="polite">
+            <div class="chat-msg assistant">
+              <div class="chat-bubble">
+                <p>
+                  Hello! I'm <strong>AirCare AI</strong>. Once your city loads, ask me anything about local air quality,
+                  what pollutants like PM2.5 mean for your household, or safer daily plans.
+                </p>
+                <p class="chat-note">Informational guidance only — not medical advice or a diagnosis.</p>
+              </div>
+            </div>
+          </div>
+
+          <form id="chat-form" class="chat-input-bar">
+            <input
+              id="chat-input"
+              type="text"
+              placeholder="Ask AirCare AI about today's air quality, outdoor plans, or indoor air..."
+              aria-label="Ask AirCare AI a question"
+              maxlength="600"
+            />
+            <button type="submit" id="chat-send-btn" class="btn btn-primary">
+              <span>Ask AI</span>
+            </button>
+          </form>
+        </div>
+      </section>
+
+      <!-- 4. HEALTH RECOMMENDATIONS -->
+      <section id="health" class="section">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">Health &amp; Activity Recommendations</h2>
+            <p class="section-subtitle">Actionable outdoor precautions tailored to official US EPA AQI categories</p>
+          </div>
+          <div class="segmented-control" id="health-audience-tabs" role="tablist" aria-label="Audience tabs">
+            <button type="button" class="seg-btn active" data-audience="general">General Users</button>
+            <button type="button" class="seg-btn" data-audience="children">Children</button>
+            <button type="button" class="seg-btn" data-audience="older_adults">Older Adults</button>
+          </div>
+        </div>
+
+        <div class="health-grid">
+          <article class="card health-main-card">
+            <div class="health-meta-strip">
+              <div class="health-meta-box">
+                <span class="meta-label">Recommended Outdoor Window</span>
+                <strong id="health-outdoor-window">--</strong>
+              </div>
+              <div class="health-meta-box">
+                <span class="meta-label">Mask Guidance</span>
+                <strong id="health-mask-advice">--</strong>
+              </div>
+            </div>
+
+            <h3 id="health-headline" class="health-headline">--</h3>
+            <p id="health-advice" class="health-advice">--</p>
+
+            <ul id="health-tips-list" class="check-list"></ul>
+
+            <div class="medical-disclaimer" id="health-disclaimer">
+              Informational air-quality guidance only — not a medical diagnosis.
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- 5. INDOOR AIR QUALITY -->
+      <section id="indoor" class="section">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">Indoor Air Quality Guide</h2>
+            <p class="section-subtitle">Ventilation timing, dust control, and everyday indoor pollution reduction</p>
+          </div>
+        </div>
+
+        <div class="card ventilation-banner" id="ventilation-banner">
+          <div class="vent-badge-wrap">
+            <span id="vent-badge" class="badge badge-info">--</span>
+            <h3 id="vent-mode">Checking ventilation conditions...</h3>
+          </div>
+          <p id="vent-reason" class="muted-text">--</p>
+        </div>
+
+        <div class="indoor-layout">
+          <div id="indoor-pillars-grid" class="indoor-pillars-grid"></div>
+
+          <aside class="card checklist-card">
+            <div class="card-header-row">
+              <div>
+                <h3 class="card-title">Home Clean-Air Checklist</h3>
+                <p class="muted-text">Saved locally in your browser</p>
+              </div>
+              <span id="checklist-progress-badge" class="badge badge-info">0 / 6</span>
+            </div>
+
+            <div class="progress-track">
+              <div id="checklist-progress-bar" class="progress-fill" style="width: 0%;"></div>
+            </div>
+
+            <ul id="indoor-checklist" class="interactive-checklist"></ul>
+
+            <button type="button" id="reset-checklist-btn" class="btn btn-glass btn-xs">Reset Checklist</button>
+          </aside>
+        </div>
+      </section>
+
+      <!-- 6. ECO-FRIENDLY LIFESTYLE -->
+      <section id="eco" class="section">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">Eco-Friendly Lifestyle &amp; Clean Commute</h2>
+            <p class="section-subtitle">Practical habits that shrink urban emissions and protect community air</p>
+          </div>
+        </div>
+
+        <div class="card eco-spotlight" id="eco-spotlight">
+          <div class="eco-spotlight-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M12 21c4.5-3.5 7-7.5 7-11.5A7 7 0 0 0 5 9.5C5 13.5 7.5 17.5 12 21z" />
+              <path d="M12 13V7M9.5 10.5L12 8l2.5 2.5" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </div>
+          <div>
+            <h3 id="eco-spotlight-title">Clean Mobility Spotlight</h3>
+            <p id="eco-spotlight-detail" class="muted-text">--</p>
+          </div>
+        </div>
+
+        <div class="eco-layout">
+          <div id="eco-habits-grid" class="eco-habits-grid"></div>
+
+          <aside class="card calculator-card">
+            <h3 class="card-title">Weekly Commute Impact Estimator</h3>
+            <p class="muted-text">Compare switching from solo driving to a cleaner daily commute</p>
+
+            <form id="eco-calc-form" class="calc-form">
+              <label class="field-group">
+                <span>Switch solo car trip to:</span>
+                <select id="calc-mode" class="select-full">
+                  <option value="transit">Public Transit (Metro / Electric Bus)</option>
+                  <option value="cycling">Cycling or Walking</option>
+                  <option value="carpool">Carpooling (3 commuters)</option>
+                  <option value="hybrid_wfh">Remote / Hybrid Work Days</option>
+                </select>
+              </label>
+
+              <div class="calc-row">
+                <label class="field-group">
+                  <span>One-way distance (km): <strong id="calc-km-label">10 km</strong></span>
+                  <input id="calc-km" type="range" min="1" max="50" value="10" />
+                </label>
+
+                <label class="field-group">
+                  <span>Days per week: <strong id="calc-days-label">3 days</strong></span>
+                  <input id="calc-days" type="range" min="1" max="7" value="3" />
+                </label>
+              </div>
+            </form>
+
+            <div class="calc-results">
+              <div class="calc-stat">
+                <span class="meta-label">Estimated Weekly CO₂ Saved</span>
+                <strong id="calc-co2-saved" class="stat-mint">0 kg</strong>
+              </div>
+              <div class="calc-stat">
+                <span class="meta-label">Annualized CO₂ Reduction</span>
+                <strong id="calc-co2-annual" class="stat-cyan">0 kg / yr</strong>
+              </div>
+            </div>
+            <p id="calc-note" class="calc-note"></p>
+          </aside>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <p>
+          <strong>AirCare AI</strong> – Helping families and communities breathe cleaner every day.
+          Live air data powered by <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a>.
+        </p>
+        <p class="muted-text">Informational guidance only; consult healthcare professionals for medical concerns.</p>
+      </div>
+    </footer>
+  </div>
+
+  <script type="module" src="{{ url_for('static', filename='js/hero_forest.js', v='20261129_11') }}"></script>
+  <script src="{{ url_for('static', filename='js/api.js', v='20261129_11') }}"></script>
+  <script src="{{ url_for('static', filename='js/charts.js', v='20261129_13') }}"></script>
+  <script src="{{ url_for('static', filename='js/app.js', v='20261129_11') }}"></script>
+</body>
+</html>
